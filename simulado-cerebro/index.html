@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado - Aqui Dentro: Guia para descobrir o cérebro</title>
+    <meta name="description" content="Simulado educacional interativo sobre o livro Aqui Dentro: Guia para descobrir o cérebro. Teste seus conhecimentos sobre neurociência!">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Background neural animado -->
+    <div class="neural-bg">
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+    </div>
+
+    <!-- Container principal -->
+    <div class="main-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brain-icon">&#129504;</div>
+            <h1>Aqui Dentro</h1>
+            <p class="subtitle">Simulado Educacional sobre o Cérebro</p>
+            <p class="book-ref">Baseado no livro "Aqui dentro: Guia para descobrir o cérebro"</p>
+        </header>
+
+        <!-- Tela de boas-vindas -->
+        <div id="welcome-screen" class="welcome-screen">
+            <div class="glass-card slide-in">
+                <h2 class="welcome-title">Bem-vindo ao Simulado!</h2>
+                <p class="welcome-desc">
+                    Teste seus conhecimentos sobre o cérebro humano com base no livro
+                    <strong>"Aqui dentro: Guia para descobrir o cérebro"</strong>.
+                    Responda às perguntas, receba feedback imediato e descubra o quanto você sabe
+                    sobre neurociência!
+                </p>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <span class="feature-icon">&#128218;</span>
+                        <span>15 perguntas</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">&#9989;</span>
+                        <span>Correção automática</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">&#128161;</span>
+                        <span>Explicações detalhadas</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">&#128200;</span>
+                        <span>Pontuação final</span>
+                    </div>
+                </div>
+
+                <input
+                    type="text"
+                    id="input-nome"
+                    class="input-name"
+                    placeholder="Digite seu nome (opcional)"
+                    maxlength="50"
+                    autocomplete="off"
+                >
+                <br>
+                <button id="btn-iniciar" class="btn-primary-custom">
+                    Iniciar Simulado
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela de loading -->
+        <div id="loading-screen" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p style="color: var(--text-secondary);">Carregando perguntas...</p>
+        </div>
+
+        <!-- Tela do quiz -->
+        <div id="quiz-screen" class="quiz-screen" style="display: none;">
+            <!-- Progresso -->
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span id="question-counter" class="question-counter">Pergunta 1 de 15</span>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="score-badge">
+                            <span>&#11088;</span>
+                            <span id="score-display">0/0</span>
+                        </div>
+                        <div class="timer-display">
+                            <span>&#9202;</span>
+                            <span id="timer">00:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Card da pergunta -->
+            <div class="glass-card question-card slide-in">
+                <span id="chapter-badge" class="chapter-badge"></span>
+                <p id="question-text" class="question-text"></p>
+            </div>
+
+            <!-- Alternativas -->
+            <div id="options-container" class="options-list"></div>
+
+            <!-- Feedback -->
+            <div id="feedback-box" class="feedback-box">
+                <div id="feedback-header" class="feedback-header"></div>
+                <p id="feedback-explanation" class="feedback-explanation"></p>
+            </div>
+
+            <!-- Navegação -->
+            <div class="nav-buttons">
+                <button id="btn-anterior" class="btn-secondary-custom btn-nav" onclick="simulado.perguntaAnterior()" style="visibility: hidden;">
+                    <span>&#10094;</span>
+                    <span>Anterior</span>
+                </button>
+                <button id="btn-proximo" class="btn-primary-custom btn-nav" style="display: none;">
+                    <span>Próxima</span>
+                    <span>&#10148;</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela de resultado -->
+        <div id="result-screen" class="result-screen" style="display: none;">
+            <div class="glass-card slide-in">
+                <!-- Círculo de progresso -->
+                <div class="result-circle">
+                    <svg width="180" height="180" viewBox="0 0 180 180">
+                        <circle class="circle-bg" cx="90" cy="90" r="78"/>
+                        <circle id="circle-fill" class="circle-fill" cx="90" cy="90" r="78"/>
+                    </svg>
+                    <div id="result-percentage" class="result-percentage">0%</div>
+                </div>
+
+                <h2 id="result-message" class="result-message"></h2>
+                <p id="result-details" class="result-details"></p>
+
+                <!-- Estatísticas -->
+                <div class="result-stats">
+                    <div class="stat-card">
+                        <div id="stat-acertos" class="stat-value">0</div>
+                        <div class="stat-label">Acertos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="stat-erros" class="stat-value">0</div>
+                        <div class="stat-label">Erros</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="stat-tempo" class="stat-value">00:00</div>
+                        <div class="stat-label">Tempo</div>
+                    </div>
+                </div>
+
+                <!-- Ações -->
+                <div class="result-actions">
+                    <button id="btn-refazer" class="btn-primary-custom">
+                        &#128260; Refazer Simulado
+                    </button>
+                    <button id="btn-inicio" class="btn-secondary-custom">
+                        &#127968; Voltar ao Início
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Container de erros -->
+        <div id="error-container" style="display: none;"></div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- App JS -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
